@@ -6,20 +6,28 @@ import java.net.URI
 
 /** The manifest and the APK use the same redirect and connection rules. */
 internal object UpdateHttp {
-    fun open(url: String, allowInsecureLan: Boolean): HttpURLConnection {
+    fun open(
+        url: String,
+        allowInsecureLan: Boolean,
+        connectTimeoutMs: Int = 15_000,
+        readTimeoutMs: Int = 30_000,
+        onConnection: (HttpURLConnection) -> Unit = {},
+    ): HttpURLConnection {
         val validated = UpdateUrlPolicy.check(url, allowInsecureLan)
         if (validated !is UpdateUrlPolicy.Check.Valid) throw IOException("更新地址不受信任")
         val original = URI(validated.url)
         var current = original
         repeat(6) {
             val connection = (current.toURL().openConnection() as HttpURLConnection).apply {
-                connectTimeout = 15_000
-                readTimeout = 30_000
+                connectTimeout = connectTimeoutMs
+                readTimeout = readTimeoutMs
                 instanceFollowRedirects = false
+                useCaches = false
                 setRequestProperty("Accept-Encoding", "identity")
             }
             var handOff = false
             try {
+                onConnection(connection)
                 if (connection.responseCode !in setOf(301, 302, 303, 307, 308)) {
                     handOff = true
                     return connection

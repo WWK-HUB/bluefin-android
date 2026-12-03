@@ -9,6 +9,7 @@ import android.content.pm.PackageManager
 import android.provider.Settings
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
 import android.text.TextUtils
 import android.util.Log
 import android.view.Gravity
@@ -35,6 +36,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.children
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.Lifecycle
 import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewClientCompat
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -84,7 +86,11 @@ class MainActivity : AppCompatActivity(), BluefinHost {
     private var notificationButton: View? = null
     private var updateCoordinator: UpdateCoordinator? = null
     private var updateDialog: AlertDialog? = null
+    private var updateOfferDialog: AlertDialog? = null
     private var updateRetry: (() -> Unit)? = null
+    private var automaticUpdateCheck = false
+    private var lastStartupUpdateCheck: Long? = null
+    private var pendingStartupUpdate: Pair<UpdateManifest, String>? = null
     private var pendingInstallFile: File? = null
     private val updateSourcePermission = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (pendingInstallFile != null) {
@@ -216,6 +222,7 @@ class MainActivity : AppCompatActivity(), BluefinHost {
 
     override fun onResume() {
         super.onResume()
+        checkForStartupUpdate()
         CloudVoiceDeletion.resume(this)
         OverlayAppVisibility.setForeground(true)
         OverlayLauncher.setSettingsVisible(settingsPanel != null || guide != null)
@@ -250,6 +257,7 @@ class MainActivity : AppCompatActivity(), BluefinHost {
 
     override fun onDestroy() {
         dismissUpdateDialog()
+        updateOfferDialog?.dismiss()
         updateCoordinator?.cancel()
         clearPendingUpdate()
         previewWeb.removeCallbacks(applyPetFrame)
@@ -271,6 +279,16 @@ class MainActivity : AppCompatActivity(), BluefinHost {
             }
         }
         super.onDestroy()
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) showPendingStartupUpdate()
+    }
+
+    override fun onPostResume() {
+        super.onPostResume()
+        binding.root.post { showPendingStartupUpdate() }
     }
 
     override fun isSoundOn(): Boolean = soundOn
@@ -853,7 +871,7 @@ class MainActivity : AppCompatActivity(), BluefinHost {
     ) {
         grid.removeAllViews()
         val density = resources.displayMetrics.density
-        val gap = (3 * density).roundToInt()
+        val gap = (4 * density).roundToInt()
         words.forEach { (word, label) ->
             val button = com.google.android.material.button.MaterialButton(
                 this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle,
@@ -863,6 +881,11 @@ class MainActivity : AppCompatActivity(), BluefinHost {
                 isAllCaps = false
                 minWidth = 0
                 minHeight = dp(48)
+                cornerRadius = dp(18)
+                backgroundTintList = android.content.res.ColorStateList.valueOf(getColor(R.color.ice))
+                strokeColor = android.content.res.ColorStateList.valueOf(getColor(R.color.blue_line))
+                strokeWidth = dp(1)
+                setTextColor(getColor(R.color.ink))
                 gravity = Gravity.CENTER
                 maxLines = 1
                 ellipsize = TextUtils.TruncateAt.END
@@ -937,7 +960,11 @@ class MainActivity : AppCompatActivity(), BluefinHost {
             SettingsPage.MODEL -> {
                 layoutInflater.inflate(R.layout.section_model_settings, content, true)
                 ModelSettingsSection(this, content) { ChatEntry.request(this) }
+                content.findViewById<View>(R.id.model_deepseek_guide).setOnClickListener {
+                    settingsPanel?.show(SettingsPage.DEEPSEEK_GUIDE)
+                }
             }
+            SettingsPage.DEEPSEEK_GUIDE -> content.addView(DeepSeekGuide(this, panel).view)
             SettingsPage.PERSONA -> {
                 layoutInflater.inflate(R.layout.section_persona_settings, content, true)
                 PersonaEditorSection(this, content)
@@ -1040,6 +1067,7 @@ class MainActivity : AppCompatActivity(), BluefinHost {
         this,
         object : UpdateCoordinator.Listener {
             override fun onChecking(sourceLabel: String) = updateUi {
+                if (automaticUpdateCheck) return@updateUi
                 showUpdateDialog(
                     getString(R.string.update_check_entry),
                     getString(R.string.update_checking, sourceLabel),
@@ -1047,39 +1075,27 @@ class MainActivity : AppCompatActivity(), BluefinHost {
             }
 
             override fun onAvailable(manifest: UpdateManifest, sourceLabel: String) = updateUi {
-                dismissUpdateDialog()
-                val size = manifest.sizeBytes
-                    ?.let { getString(R.string.update_size_mb, it / 1048576.0) }
-                    ?: getString(R.string.update_size_unknown)
-                val body = getString(
-                    R.string.update_available_message,
-                    manifest.notes ?: getString(R.string.update_no_notes),
-                    size,
-                    sourceLabel,
-                )
-                MaterialAlertDialogBuilder(this@MainActivity)
-                    .setTitle(getString(R.string.update_available_title, manifest.versionName))
-                    .setMessage(
-                        if (sourceLabel == "GitHub") body + "\n\n" + getString(R.string.update_github_hint)
-                        else body,
-                    )
-                    .setPositiveButton(R.string.update_download_install) { _, _ ->
-                        startUpdateDownload(manifest)
-                    }
-                    .setNegativeButton(R.string.cancel, null)
-                    .show()
+                if (finishAutomaticUpdateCheck()) {
+                    pendingStartupUpdate = manifest to sourceLabel
+                    showPendingStartupUpdate()
+                } else {
+                    showUpdateOffer(manifest, sourceLabel)
+                }
             }
 
             override fun onUpToDate() = updateUi {
+                if (finishAutomaticUpdateCheck()) return@updateUi
                 dismissUpdateDialog()
                 Toast.makeText(this@MainActivity, R.string.update_up_to_date, Toast.LENGTH_SHORT).show()
             }
 
             override fun onProgress(read: Long, total: Long?) = updateUi {
+                val downloaded = android.text.format.Formatter.formatShortFileSize(this@MainActivity, read)
                 val message = if (total != null && total > 0) {
-                    getString(R.string.update_downloading, (read * 100 / total).toInt())
+                    val size = android.text.format.Formatter.formatShortFileSize(this@MainActivity, total)
+                    getString(R.string.update_downloading, (read * 100 / total).toInt().coerceIn(0, 100), downloaded, size)
                 } else {
-                    getString(R.string.update_downloading_unknown)
+                    getString(R.string.update_downloading_unknown, downloaded)
                 }
                 updateDialog?.setMessage(message)
             }
@@ -1095,6 +1111,7 @@ class MainActivity : AppCompatActivity(), BluefinHost {
             }
 
             override fun onFailure(message: String) = updateUi {
+                if (finishAutomaticUpdateCheck()) return@updateUi
                 dismissUpdateDialog()
                 val githubConfigured = listOf(
                     BuildConfig.UPDATE_PRIMARY_MANIFEST_URL,
@@ -1111,7 +1128,10 @@ class MainActivity : AppCompatActivity(), BluefinHost {
                     .show()
             }
 
-            override fun onCancelled() = updateUi { dismissUpdateDialog() }
+            override fun onCancelled() = updateUi {
+                finishAutomaticUpdateCheck()
+                dismissUpdateDialog()
+            }
         },
     ).also { updateCoordinator = it }
 
@@ -1135,7 +1155,63 @@ class MainActivity : AppCompatActivity(), BluefinHost {
     }
 
     private fun startUpdateCheck() {
-        if (coordinator().check()) updateRetry = { startUpdateCheck() }
+        if (coordinator().check() || automaticUpdateCheck) {
+            automaticUpdateCheck = false
+            pendingStartupUpdate = null
+            updateRetry = { startUpdateCheck() }
+        }
+    }
+
+    private fun checkForStartupUpdate() {
+        if (pendingStartupUpdate != null || updateOfferDialog?.isShowing == true || pendingInstallFile != null) return
+        val now = SystemClock.elapsedRealtime()
+        val last = lastStartupUpdateCheck
+        if (last != null && now - last < STARTUP_UPDATE_CHECK_INTERVAL_MS) return
+        if (coordinator().check()) {
+            automaticUpdateCheck = true
+            lastStartupUpdateCheck = now
+        }
+    }
+
+    private fun finishAutomaticUpdateCheck(): Boolean {
+        val wasAutomatic = automaticUpdateCheck
+        automaticUpdateCheck = false
+        return wasAutomatic
+    }
+
+    private fun showPendingStartupUpdate() {
+        val (manifest, sourceLabel) = pendingStartupUpdate ?: return
+        if (isFinishing || isDestroyed || !hasWindowFocus() ||
+            !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+        ) return
+        pendingStartupUpdate = null
+        val now = System.currentTimeMillis()
+        val lastVersion = prefs().getInt(KEY_LAST_UPDATE_OFFER_VERSION, 0)
+        val sinceLastOffer = now - prefs().getLong(KEY_LAST_UPDATE_OFFER_TIME, 0L)
+        if (manifest.versionCode == lastVersion && sinceLastOffer in 0 until STARTUP_UPDATE_REMINDER_INTERVAL_MS) return
+        showUpdateOffer(manifest, sourceLabel)
+        prefs().edit().putInt(KEY_LAST_UPDATE_OFFER_VERSION, manifest.versionCode)
+            .putLong(KEY_LAST_UPDATE_OFFER_TIME, now).apply()
+    }
+
+    private fun showUpdateOffer(manifest: UpdateManifest, sourceLabel: String) {
+        dismissUpdateDialog()
+        updateOfferDialog?.dismiss()
+        val size = manifest.sizeBytes
+            ?.let { getString(R.string.update_size_mb, it / 1048576.0) }
+            ?: getString(R.string.update_size_unknown)
+        val body = getString(
+            R.string.update_available_message,
+            manifest.notes ?: getString(R.string.update_no_notes),
+            size,
+            sourceLabel,
+        )
+        updateOfferDialog = MaterialAlertDialogBuilder(this)
+            .setTitle(getString(R.string.update_available_title, manifest.versionName))
+            .setMessage(if (sourceLabel == "GitHub") body + "\n\n" + getString(R.string.update_github_hint) else body)
+            .setPositiveButton(R.string.update_download_install) { _, _ -> startUpdateDownload(manifest) }
+            .setNegativeButton(R.string.update_later, null)
+            .show()
     }
 
     private fun startUpdateDownload(manifest: UpdateManifest) {
@@ -1143,7 +1219,7 @@ class MainActivity : AppCompatActivity(), BluefinHost {
         updateRetry = { startUpdateDownload(manifest) }
         showUpdateDialog(
             getString(R.string.update_download_install),
-            getString(R.string.update_downloading_unknown),
+            getString(R.string.update_connecting_download),
         )
     }
 
@@ -1398,6 +1474,10 @@ class MainActivity : AppCompatActivity(), BluefinHost {
         const val PREFS = BluefinStore.PREFS
         const val KEY_TIPS_DONE = BluefinStore.KEY_TIPS_DONE
         const val KEY_GUIDE_STEP = "guide_step"
+        const val KEY_LAST_UPDATE_OFFER_VERSION = "last_update_offer_version"
+        const val KEY_LAST_UPDATE_OFFER_TIME = "last_update_offer_time"
+        const val STARTUP_UPDATE_CHECK_INTERVAL_MS = 15 * 60 * 1000L
+        const val STARTUP_UPDATE_REMINDER_INTERVAL_MS = 24 * 60 * 60 * 1000L
         const val KEY_NOTIFICATION_REQUESTED = "notification_requested"
         const val STATE_SETTINGS_PAGE = "settings_page"
         const val STATE_GUIDE = "guide_page"

@@ -50,15 +50,18 @@ internal class CharacterSection(
         val row = LinearLayout(activity).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(10), dp(10), dp(10), dp(10))
-            if (current) setBackgroundResource(R.drawable.bg_character_current)
+            setPadding(dp(12), dp(12), dp(12), dp(12))
+            setBackgroundResource(if (current) R.drawable.bg_character_current else R.drawable.bg_character_row)
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
-            ).apply { bottomMargin = dp(6) }
+            ).apply { bottomMargin = dp(10) }
         }
-        row.addView(thumbnail(pack), LinearLayout.LayoutParams(dp(52), dp(52)).apply {
-            rightMargin = dp(10)
+        row.addView(thumbnail(pack).apply {
+            setBackgroundResource(R.drawable.bg_avatar_halo)
+            setPadding(dp(4), dp(4), dp(4), dp(4))
+        }, LinearLayout.LayoutParams(dp(56), dp(56)).apply {
+            rightMargin = dp(12)
         })
         val textColumn = LinearLayout(activity).apply {
             orientation = LinearLayout.VERTICAL

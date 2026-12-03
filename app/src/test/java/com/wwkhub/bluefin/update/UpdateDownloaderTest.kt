@@ -188,11 +188,39 @@ class UpdateDownloaderTest {
             }
             worker.start()
             assertTrue(started.await(5, TimeUnit.SECONDS))
-            downloader.cancelled = true
+            downloader.cancel()
             worker.join(5000)
             assertFalse(worker.isAlive)
             assertTrue(outcome.get() is UpdateDownloader.Result.Cancelled)
             assertFalse(target.exists())
+        }
+    }
+
+    @Test
+    fun waitingForHeadersOrAnIncompleteBodyTimesOutAndRemovesTheFile() {
+        for (sendFirstBytes in listOf(false, true)) {
+            val release = CountDownLatch(1)
+            TinyServer { out ->
+                if (sendFirstBytes) {
+                    headers(out, "200 OK", 64)
+                    out.write(byteArrayOf(1, 2, 3))
+                    out.flush()
+                }
+                release.await(5, TimeUnit.SECONDS)
+            }.use { server ->
+                val target = tempTarget()
+                val progresses = mutableListOf<Long>()
+                try {
+                    val result = UpdateDownloader(allowInsecureLan = true, readTimeoutMs = 500).download(
+                        "http://127.0.0.1:${server.port}/pkg.apk", target,
+                    ) { count, _ -> progresses += count }
+                    assertEquals(UpdateDownloader.Result.Failed(UpdateDownloader.TIMEOUT_REASON), result)
+                    assertEquals(if (sendFirstBytes) listOf(3L) else emptyList(), progresses)
+                    assertFalse(target.exists())
+                } finally {
+                    release.countDown()
+                }
+            }
         }
     }
 }

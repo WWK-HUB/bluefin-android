@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="deepseek_guide_entry">获取 DeepSeek API Key</string>
+    <string name="deepseek_guide_title">DeepSeek API 教程</string>
+    <string name="deepseek_guide_intro">鳍遇用 API 调用 DeepSeek 生成回复。API Key 是你在 DeepSeek 开放平台创建的访问密钥。每次对话会按开放平台的规则计费。</string>
+    <string name="deepseek_guide_sign_in">1. 登录开放平台</string>
+    <string name="deepseek_guide_sign_in_body">点击下方按钮打开 DeepSeek 开放平台。按页面提示用手机号、密码或微信登录。</string>
+    <string name="deepseek_guide_sign_in_alt">DeepSeek 开放平台官网登录页，显示手机号、验证码和登录按钮</string>
+    <string name="deepseek_guide_open_keys">打开官网 API Keys</string>
+    <string name="deepseek_guide_create_key">2. 创建并复制密钥</string>
+    <string name="deepseek_guide_create_key_body">登录后进入「API Keys」。如果登录后停在其他页面，可以再次点上方按钮。选择「创建 API Key」，名称可填「鳍遇」。创建后立即复制完整密钥，请只将它粘贴到鳍遇的 API Key 栏。</string>
+    <string name="deepseek_guide_official_values_alt">DeepSeek 官方文档的参数表，包含 OpenAI 兼容地址、API Key 申请链接和 deepseek-flash 模型名</string>
+    <string name="deepseek_guide_open_docs">查看官方接入文档</string>
+    <string name="deepseek_guide_configure">3. 回到鳍遇填写配置</string>
+    <string name="deepseek_guide_configure_body">返回「模型连接」，按下面的值填写，并在 API Key 栏粘贴刚复制的密钥。</string>
+    <string name="deepseek_guide_values">接口格式　OpenAI 兼容\nAPI 地址　https://api.deepseek.com\n模型名　deepseek-flash</string>
+    <string name="deepseek_guide_test">点「测试连接」。看到「连接正常」后点「保存并去对话」，就可以发第一条消息。</string>
+    <string name="deepseek_guide_model_settings_alt">鳍遇模型连接的实际界面，已填入 DeepSeek 地址和模型名，API Key 栏留空</string>
+    <string name="deepseek_guide_troubleshoot">测试失败怎么办</string>
+    <string name="deepseek_guide_troubleshoot_body">出现 401 时检查密钥是否完整、是否已被删除。出现 402 时，到 DeepSeek 开放平台查看这个账号的 API 余额。打开官方文档可核对接口地址和模型名。</string>
+    <string name="deepseek_guide_open_usage">打开官网用量与余额</string>
+    <string name="deepseek_guide_browser_missing">请使用手机浏览器访问 DeepSeek 开放平台。</string>
+</resources>

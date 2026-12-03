@@ -7,12 +7,13 @@
 
     <ScrollView
         android:id="@+id/overlay_orb_panel"
-        android:layout_width="292dp"
+        android:layout_width="296dp"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_overlay_handle"
         android:clipToPadding="false"
+        android:elevation="6dp"
         android:fillViewport="false"
-        android:padding="10dp"
+        android:padding="12dp"
         android:scrollbars="vertical"
         android:visibility="gone">
 
@@ -38,13 +39,12 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/overlay_open_records"
-                    style="@style/Widget.Material3.Button.TextButton"
+                    style="@style/Widget.Bluefin.Button.Tonal"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:minHeight="48dp"
-                    android:text="@string/orb_records"
-                    android:textColor="@color/ink" />
+                    android:layout_marginTop="4dp"
+                    android:minHeight="46dp"
+                    android:text="@string/orb_records" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -389,13 +389,16 @@
 
                     <TextView
                         android:id="@+id/overlay_actions_motions_header"
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:paddingHorizontal="8dp"
-                        android:paddingBottom="4dp"
+                        android:layout_marginStart="4dp"
+                        android:layout_marginBottom="6dp"
+                        android:background="@drawable/bg_pill_badge"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="3dp"
                         android:text="@string/actions_motions"
-                        android:textColor="@color/ink"
-                        android:textSize="13sp"
+                        android:textColor="@color/blue_deep"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
 
                     <GridLayout
@@ -408,14 +411,17 @@
 
                     <TextView
                         android:id="@+id/overlay_actions_expressions_header"
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:paddingHorizontal="8dp"
-                        android:paddingBottom="4dp"
+                        android:layout_marginStart="4dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="6dp"
+                        android:background="@drawable/bg_pill_badge"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="3dp"
                         android:text="@string/actions_expressions"
-                        android:textColor="@color/ink"
-                        android:textSize="13sp"
+                        android:textColor="@color/blue_deep"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
 
                     <GridLayout
@@ -620,6 +626,7 @@
         android:layout_height="48dp"
         android:background="@drawable/bg_orb"
         android:contentDescription="@string/orb_label"
+        android:elevation="6dp"
         android:padding="8dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_bluefin_orb" />

@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- 蓝鳍 0.7 气泡 token；浅/深仅换值，不复制结构。 -->
-    <color name="bf_bubble_user_fill">#E0EEFF</color>
-    <color name="bf_bubble_user_text">#142C50</color>
-    <color name="bf_bubble_user_line">#5483BD</color>
-    <color name="bf_bubble_character_fill">#F7FBFF</color>
-    <color name="bf_bubble_character_text">#142C50</color>
-    <color name="bf_bubble_character_line">#205DC5</color>
-    <color name="bf_bubble_chip_fill">#F7FBFF</color>
-    <color name="bf_bubble_chip_text">#142C50</color>
-    <color name="bf_bubble_chip_line">#205DC5</color>
-    <color name="bf_bubble_error_text">#9D2828</color>
-    <color name="bf_bubble_think_dot">#205DC5</color>
+    <color name="bf_bubble_user_fill">#E1F0FF</color>
+    <color name="bf_bubble_user_text">#16325C</color>
+    <color name="bf_bubble_user_line">#6DA8F2</color>
+    <color name="bf_bubble_character_fill">#F9FCFF</color>
+    <color name="bf_bubble_character_text">#16325C</color>
+    <color name="bf_bubble_character_line">#3478F6</color>
+    <color name="bf_bubble_chip_fill">#F5FAFF</color>
+    <color name="bf_bubble_chip_text">#16325C</color>
+    <color name="bf_bubble_chip_line">#5BA4FA</color>
+    <color name="bf_bubble_error_text">#B32638</color>
+    <color name="bf_bubble_think_dot">#3478F6</color>
 </resources>

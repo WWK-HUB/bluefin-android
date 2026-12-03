@@ -16,6 +16,8 @@ import java.io.File
 internal object UpdateInstaller {
     const val APK_MIME = "application/vnd.android.package-archive"
 
+    data class Archive(val packageName: String, val versionCode: Int, val signers: Set<String>)
+
     private fun signingFlags(): Int =
         if (Build.VERSION.SDK_INT >= 28) PackageManager.GET_SIGNING_CERTIFICATES
         else @Suppress("DEPRECATION") PackageManager.GET_SIGNATURES
@@ -40,16 +42,11 @@ internal object UpdateInstaller {
         return androidx.core.content.pm.PackageInfoCompat.getLongVersionCode(info).toInt()
     }
 
-    /** Package name and versionCode read from the downloaded archive itself. */
-    fun archiveIdentity(context: Context, file: File): Pair<String, Int>? {
+    fun readArchive(context: Context, file: File): Archive? {
         val info = packageInfo(context, file.absolutePath, signingFlags()) ?: return null
         val code = androidx.core.content.pm.PackageInfoCompat.getLongVersionCode(info).toInt()
-        return info.packageName to code
+        return Archive(info.packageName, code, signersOf(info))
     }
-
-    fun archiveSigners(context: Context, file: File): Set<String> = signersOf(
-        packageInfo(context, file.absolutePath, signingFlags()),
-    )
 
     private fun packageInfo(context: Context, target: String, flags: Int): PackageInfo? = try {
         if (target.startsWith("/")) {

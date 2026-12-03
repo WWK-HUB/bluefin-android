@@ -1,7 +1,11 @@
 package com.wwkhub.bluefin
 
+import android.graphics.BitmapFactory
+import android.graphics.Color
 import android.view.Gravity
+import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -15,8 +19,13 @@ internal class ChatTranscriptView(
 ) {
     private val context = messages.context
     private var shown: List<ChatLine> = emptyList()
-    private var emptyView: TextView? = null
+    private var emptyView: View? = null
     private var followAfterLayout = false
+    private val mascotThumb by lazy {
+        runCatching {
+            context.assets.open("bluefin/assets/thumb.png").use(BitmapFactory::decodeStream)
+        }.getOrNull()
+    }
 
     fun showLatest() {
         if (followAfterLayout) return
@@ -56,29 +65,64 @@ internal class ChatTranscriptView(
         }
         shown = lines
         if (showEmpty) {
-            emptyView = TextView(context).apply {
-                text = context.getString(R.string.chat_empty)
-                textSize = if (inOverlay) 13f else 15f
-                setTextColor(context.getColor(R.color.muted))
-                gravity = Gravity.CENTER
-                setPadding(dp(8), dp(if (inOverlay) 16 else 48), dp(8), dp(16))
-            }.also { messages.addView(it) }
+            emptyView = buildEmptyView().also { messages.addView(it) }
         }
         if (followLatest) showLatest()
+    }
+
+    private fun buildEmptyView(): View {
+        if (inOverlay) {
+            return TextView(context).apply {
+                text = context.getString(R.string.chat_empty)
+                textSize = 13f
+                setTextColor(context.getColor(R.color.muted))
+                gravity = Gravity.CENTER
+                setPadding(dp(8), dp(18), dp(8), dp(16))
+            }
+        }
+        return LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(dp(16), dp(52), dp(16), dp(24))
+            val avatar = ImageView(context).apply {
+                val bmp = mascotThumb
+                if (bmp != null) setImageBitmap(bmp) else setImageResource(R.drawable.ic_bluefin_badge)
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                setBackgroundResource(R.drawable.bg_avatar_halo)
+                setPadding(dp(8), dp(8), dp(8), dp(8))
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            }
+            addView(avatar, LinearLayout.LayoutParams(dp(96), dp(96)).apply {
+                bottomMargin = dp(14)
+            })
+            val prompt = TextView(context).apply {
+                text = context.getString(R.string.chat_empty)
+                textSize = 14f
+                setTextColor(context.getColor(R.color.blue_deep))
+                gravity = Gravity.CENTER
+                setBackgroundResource(R.drawable.bg_pill_badge)
+                setPadding(dp(18), dp(10), dp(18), dp(10))
+            }
+            addView(prompt, LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+            ))
+        }
     }
 
     private fun createBubble(role: ChatRole): TextView = TextView(context).apply {
         val assistant = role == ChatRole.ASSISTANT
         textSize = if (inOverlay) 14f else 15f
-        setTextColor(context.getColor(R.color.ink))
+        setTextColor(if (assistant) context.getColor(R.color.ink) else Color.WHITE)
         setBackgroundResource(when {
             inOverlay && assistant -> R.drawable.bg_chat_overlay_bubble
             assistant -> R.drawable.bg_chat_assistant
             else -> R.drawable.bg_chat_user
         })
-        setPadding(dp(12), dp(8), dp(12), dp(8))
+        setPadding(dp(14), dp(10), dp(14), dp(10))
         setLineSpacing(dp(3).toFloat(), 1f)
         setTextIsSelectable(!inOverlay)
+        if (!inOverlay) elevation = dp(1).toFloat()
         val viewport = scroll.width - scroll.paddingLeft - scroll.paddingRight
         maxWidth = ((viewport.takeIf { it > 0 } ?: context.resources.displayMetrics.widthPixels) *
             0.82f).toInt()
@@ -87,7 +131,7 @@ internal class ChatTranscriptView(
             ViewGroup.LayoutParams.WRAP_CONTENT,
         ).apply {
             gravity = if (assistant) Gravity.START else Gravity.END
-            topMargin = dp(6)
+            topMargin = dp(8)
         }
     }
 

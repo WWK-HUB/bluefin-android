@@ -1,24 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical">
+
     <com.google.android.material.switchmaterial.SwitchMaterial
         android:id="@+id/roam_switch"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="8dp"
         android:minHeight="48dp"
         android:text="@string/roam"
         android:textColor="@color/ink"
         android:textSize="16sp" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="14dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
+
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -26,29 +28,37 @@
             android:text="@string/size"
             android:textColor="@color/ink"
             android:textSize="16sp" />
+
         <TextView
             android:id="@+id/size_value"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:background="@drawable/bg_pill_badge"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="3dp"
             android:text="0.85"
-            android:textColor="@color/muted"
-            android:textSize="14sp" />
+            android:textColor="@color/blue_deep"
+            android:textSize="13sp"
+            android:textStyle="bold" />
     </LinearLayout>
+
     <SeekBar
         android:id="@+id/size_slider"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
+        android:contentDescription="@string/size"
         android:max="80"
-        android:progress="35"
         android:minHeight="44dp"
-        android:contentDescription="@string/size" />
+        android:progress="35" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
+
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -56,29 +66,37 @@
             android:text="@string/opacity"
             android:textColor="@color/ink"
             android:textSize="16sp" />
+
         <TextView
             android:id="@+id/opacity_value"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:background="@drawable/bg_pill_badge"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="3dp"
             android:text="100%"
-            android:textColor="@color/muted"
-            android:textSize="14sp" />
+            android:textColor="@color/blue_deep"
+            android:textSize="13sp"
+            android:textStyle="bold" />
     </LinearLayout>
+
     <SeekBar
         android:id="@+id/opacity_slider"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
+        android:contentDescription="@string/opacity"
         android:max="100"
-        android:progress="0"
         android:minHeight="44dp"
-        android:contentDescription="@string/opacity" />
+        android:progress="0" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
+
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -86,24 +104,32 @@
             android:text="@string/orb_orb_size"
             android:textColor="@color/ink"
             android:textSize="16sp" />
+
         <TextView
             android:id="@+id/orb_size_value"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:background="@drawable/bg_pill_badge"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="3dp"
             android:text="48dp"
-            android:textColor="@color/muted"
-            android:textSize="14sp" />
+            android:textColor="@color/blue_deep"
+            android:textSize="13sp"
+            android:textStyle="bold" />
     </LinearLayout>
+
     <SeekBar
         android:id="@+id/orb_size_slider"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
+        android:contentDescription="@string/orb_orb_size"
         android:max="28"
-        android:progress="12"
         android:minHeight="44dp"
-        android:contentDescription="@string/orb_orb_size" />
+        android:progress="12" />
+
     <include layout="@layout/section_orb_touch_settings" />
+
     <com.google.android.material.switchmaterial.SwitchMaterial
         android:id="@+id/pet_touch_through_switch"
         android:layout_width="match_parent"
@@ -112,6 +138,7 @@
         android:text="@string/orb_click_through"
         android:textColor="@color/ink"
         android:textSize="16sp" />
+
     <com.google.android.material.switchmaterial.SwitchMaterial
         android:id="@+id/auto_rest_switch"
         android:layout_width="match_parent"
@@ -120,27 +147,30 @@
         android:text="@string/orb_auto_rest"
         android:textColor="@color/ink"
         android:textSize="16sp" />
+
     <com.google.android.material.switchmaterial.SwitchMaterial
         android:id="@+id/hide_switch"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="6dp"
         android:minHeight="48dp"
         android:text="@string/hide"
         android:textColor="@color/ink"
         android:textSize="16sp" />
+
     <com.google.android.material.switchmaterial.SwitchMaterial
         android:id="@+id/sound_switch"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="6dp"
         android:minHeight="48dp"
         android:text="@string/sound"
         android:textColor="@color/ink"
         android:textSize="16sp" />
+
     <com.google.android.material.button.MaterialButton
         android:id="@+id/reset_button"
-        style="@style/Widget.Material3.Button.OutlinedButton"
+        style="@style/Widget.Bluefin.Button.Outlined"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"

@@ -5,7 +5,15 @@
     android:viewportWidth="24"
     android:viewportHeight="24"
     android:tint="?attr/colorControlNormal">
+    <!-- Friendly rounded microphone -->
     <path
         android:fillColor="@android:color/white"
-        android:pathData="M12,14c1.66,0 3,-1.34 3,-3V5c0,-1.66 -1.34,-3 -3,-3S9,3.34 9,5v6C9,12.66 10.34,14 12,14zM17,11c0,2.76 -2.24,5 -5,5s-5,-2.24 -5,-5H5c0,3.53 2.61,6.43 6,6.92V21h2v-3.08c3.39,-0.49 6,-3.39 6,-6.92H17z" />
+        android:pathData="M12,3 C10.07,3 8.5,4.57 8.5,6.5 V11.5 C8.5,13.43 10.07,15 12,15 C13.93,15 15.5,13.43 15.5,11.5 V6.5 C15.5,4.57 13.93,3 12,3 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M6.2,11.2 C6.2,14.4 8.8,17 12,17 C15.2,17 17.8,14.4 17.8,11.2 M12,17 V20.5 M9,20.5 H15"
+        android:strokeWidth="2.1"
+        android:strokeColor="@android:color/white"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
 </vector>

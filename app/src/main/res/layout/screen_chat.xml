@@ -11,79 +11,109 @@
         android:id="@+id/chat_top_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:background="@color/paper"
-        android:orientation="horizontal"
-        android:paddingStart="8dp"
-        android:paddingTop="8dp"
-        android:paddingBottom="3dp"
-        android:paddingEnd="8dp">
+        android:background="@drawable/bg_chat_header"
+        android:elevation="2dp"
+        android:orientation="vertical"
+        android:paddingBottom="8dp">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/chat_back"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minWidth="56dp"
-            android:minHeight="48dp"
-            android:text="@string/chat_back"
-            android:visibility="gone" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="2dp">
 
-        <TextView
-            android:id="@+id/chat_title"
-            android:layout_width="0dp"
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/chat_back"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="56dp"
+                android:minHeight="48dp"
+                android:text="@string/chat_back"
+                android:textColor="@color/blue_deep"
+                android:visibility="gone"
+                app:icon="@drawable/ic_panel_back"
+                app:iconGravity="textStart"
+                app:iconPadding="4dp"
+                app:iconTint="@color/blue_deep" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginStart="4dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_bluefin_badge" />
+
+            <TextView
+                android:id="@+id/chat_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:paddingStart="8dp"
+                android:paddingEnd="4dp"
+                android:text="@string/chat_title"
+                android:textColor="@color/ink"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/chat_settings"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="44dp"
+                android:text="@string/chat_open_settings"
+                android:textColor="@color/blue_deep"
+                android:textSize="13sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/chat_clear"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="44dp"
+                android:text="@string/chat_clear"
+                android:textColor="@color/muted"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:paddingStart="12dp"
-            android:text="@string/chat_title"
-            android:textColor="@color/ink"
-            android:textSize="21sp"
-            android:textStyle="bold" />
+            android:gravity="end|center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/chat_settings"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minHeight="44dp"
-            android:text="@string/chat_open_settings"
-            android:textSize="13sp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/chat_look_screen"
+                style="@style/Widget.Bluefin.Button.Tonal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:paddingHorizontal="14dp"
+                android:text="@string/look_screen"
+                android:textSize="13sp"
+                app:icon="@drawable/ic_cat_screen"
+                app:iconGravity="textStart"
+                app:iconPadding="6dp"
+                app:iconSize="18dp"
+                app:iconTint="@color/blue_deep" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/chat_clear"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minHeight="44dp"
-            android:text="@string/chat_clear"
-            android:textColor="@color/muted"
-            android:textSize="13sp" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="end"
-        android:background="@color/paper"
-        android:orientation="horizontal"
-        android:paddingHorizontal="12dp">
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/chat_look_screen"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:text="@string/look_screen" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/chat_screen_settings"
-            android:layout_marginStart="6dp"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:text="@string/screen_awareness" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/chat_screen_settings"
+                style="@style/Widget.Bluefin.Button.Outlined"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:minHeight="48dp"
+                android:paddingHorizontal="14dp"
+                android:text="@string/screen_awareness"
+                android:textSize="13sp" />
+        </LinearLayout>
     </LinearLayout>
 
     <TextView
@@ -91,11 +121,11 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="12dp"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="8dp"
         android:layout_marginEnd="12dp"
         android:background="@drawable/bg_banner"
-        android:paddingHorizontal="12dp"
-        android:paddingVertical="8dp"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="10dp"
         android:textColor="@color/ink"
         android:textSize="13sp"
         android:visibility="gone" />
@@ -111,10 +141,10 @@
             android:layout_height="match_parent"
             android:clipToPadding="false"
             android:fillViewport="true"
-            android:paddingStart="12dp"
-            android:paddingTop="8dp"
-            android:paddingEnd="12dp"
-            android:paddingBottom="8dp">
+            android:paddingStart="14dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="12dp">
 
             <LinearLayout
                 android:id="@+id/chat_messages"
@@ -125,11 +155,14 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/chat_jump_latest"
+            style="@style/Widget.Bluefin.Button.Tonal"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom|center_horizontal"
-            android:layout_marginBottom="8dp"
+            android:layout_marginBottom="10dp"
+            android:elevation="4dp"
             android:minHeight="48dp"
+            android:paddingHorizontal="18dp"
             android:text="@string/chat_jump_latest"
             android:visibility="gone" />
     </FrameLayout>
@@ -140,6 +173,7 @@
         android:layout_height="wrap_content"
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
+        android:paddingBottom="4dp"
         android:textColor="@color/muted"
         android:textSize="13sp"
         android:visibility="gone" />
@@ -147,34 +181,39 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@drawable/bg_chat_dock"
+        android:elevation="4dp"
         android:gravity="bottom"
-        android:background="@color/paper"
         android:orientation="horizontal"
-        android:padding="8dp">
+        android:paddingStart="10dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="10dp"
+        android:paddingBottom="10dp">
 
         <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            style="@style/Widget.Bluefin.TextInputLayout"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:hint="@string/chat_input_hint"
             app:boxBackgroundColor="@color/ice"
-            app:boxCornerRadiusBottomEnd="18dp"
-            app:boxCornerRadiusBottomStart="18dp"
-            app:boxCornerRadiusTopEnd="18dp"
-            app:boxCornerRadiusTopStart="18dp">
+            app:boxCornerRadiusBottomEnd="22dp"
+            app:boxCornerRadiusBottomStart="22dp"
+            app:boxCornerRadiusTopEnd="22dp"
+            app:boxCornerRadiusTopStart="22dp">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/chat_input"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="top|start"
-                android:inputType="textMultiLine|textCapSentences"
                 android:imeOptions="flagNoExtractUi|flagNoFullscreen"
+                android:inputType="textMultiLine|textCapSentences"
                 android:maxLength="4000"
                 android:maxLines="5"
                 android:minLines="1"
-                android:paddingTop="10dp" />
+                android:paddingTop="10dp"
+                android:textColor="@color/ink" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.button.MaterialButton
@@ -182,10 +221,11 @@
             style="@style/Widget.Material3.Button.IconButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_chrome_button"
+            android:contentDescription="@string/voice_mic"
             android:minWidth="48dp"
             android:minHeight="48dp"
-            android:contentDescription="@string/voice_mic"
             app:icon="@drawable/ic_mic"
             app:iconGravity="textStart"
             app:iconPadding="0dp"
@@ -195,17 +235,19 @@
             android:id="@+id/chat_send"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="6dp"
             android:minHeight="48dp"
+            android:paddingHorizontal="18dp"
             android:text="@string/chat_send" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/chat_stop"
-            style="@style/Widget.Material3.Button.OutlinedButton"
+            style="@style/Widget.Bluefin.Button.Outlined"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="6dp"
             android:minHeight="48dp"
+            android:paddingHorizontal="16dp"
             android:text="@string/chat_stop"
             android:visibility="gone" />
     </LinearLayout>

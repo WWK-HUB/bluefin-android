@@ -24,25 +24,30 @@ import kotlin.math.roundToInt
 internal class AppPanel(context: Context, onBack: () -> Unit) : LinearLayout(context) {
     private val toolbar = LinearLayout(context).apply {
         gravity = Gravity.CENTER_VERTICAL
-        minimumHeight = dp(60)
-        setPadding(dp(8), 0, dp(12), 0)
+        minimumHeight = dp(62)
+        setPadding(dp(10), dp(4), dp(12), dp(4))
         setBackgroundColor(context.getColor(R.color.paper))
     }
     val back = ImageButton(context).apply {
         id = R.id.settings_back
         contentDescription = context.getString(R.string.panel_back)
         setImageResource(R.drawable.ic_panel_back)
-        selectable()
+        setBackgroundResource(R.drawable.bg_chrome_button)
+        setPadding(dp(10), dp(10), dp(10), dp(10))
         setOnClickListener { onBack() }
     }
-    val title = label("", 21, R.color.ink, bold = true).apply {
+    val title = label("", 20, R.color.ink, bold = true).apply {
         id = R.id.settings_title
         ViewCompat.setAccessibilityHeading(this, true)
     }
     val action = AppCompatButton(context, null, android.R.attr.borderlessButtonStyle).apply {
         visibility = View.GONE
-        minHeight = dp(48)
-        setTextColor(context.getColor(R.color.accent))
+        minHeight = dp(44)
+        minimumWidth = dp(56)
+        setPadding(dp(14), 0, dp(14), 0)
+        setTextColor(context.getColor(R.color.blue_deep))
+        setBackgroundResource(R.drawable.bg_pill_badge)
+        textSize = 13f
         isAllCaps = false
     }
     val content = FrameLayout(context)
@@ -51,10 +56,10 @@ internal class AppPanel(context: Context, onBack: () -> Unit) : LinearLayout(con
         orientation = VERTICAL
         isClickable = true
         isFocusableInTouchMode = true
-        setBackgroundColor(context.getColor(R.color.ice))
-        toolbar.addView(back, LayoutParams(dp(48), dp(48)))
+        setBackgroundResource(R.drawable.bg_bluefin_stage)
+        toolbar.addView(back, LayoutParams(dp(44), dp(44)).apply { marginEnd = dp(10) })
         toolbar.addView(title, LayoutParams(0, WRAP_CONTENT, 1f))
-        toolbar.addView(action)
+        toolbar.addView(action, LayoutParams(WRAP_CONTENT, dp(38)))
         addView(toolbar, LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         addView(View(context).apply { setBackgroundColor(context.getColor(R.color.blue_line)) }, LayoutParams(MATCH_PARENT, dp(1)))
         addView(content, LayoutParams(MATCH_PARENT, 0, 1f))
@@ -76,13 +81,14 @@ internal class AppPanel(context: Context, onBack: () -> Unit) : LinearLayout(con
 
     fun column() = LinearLayout(context).apply {
         orientation = VERTICAL
-        setPadding(dp(20), dp(20), dp(20), dp(28))
+        setPadding(dp(18), dp(18), dp(18), dp(28))
         isFocusableInTouchMode = true
     }
 
     fun card(color: Int = R.color.paper) = GradientDrawable().apply {
         setColor(context.getColor(color))
-        cornerRadius = dp(18).toFloat()
+        setStroke(dp(1), context.getColor(R.color.blue_line))
+        cornerRadius = dp(22).toFloat()
     }
 
     fun label(text: CharSequence, size: Int, color: Int, bold: Boolean = false) = TextView(context).apply {

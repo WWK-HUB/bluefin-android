@@ -14,8 +14,8 @@ android {
         minSdk = 26
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         targetSdk = 35
-        versionCode = 35
-        versionName = "0.12.1-rc1"
+        versionCode = 37
+        versionName = "0.12.3-rc1"
 
         // Update sources: product decision 2026-11-16 — GitHub Releases only for
         // now (mainland users are told a proxy may be needed). The ordered

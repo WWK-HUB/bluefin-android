@@ -3,12 +3,12 @@ package com.wwkhub.bluefin.update
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.util.Log
 import com.wwkhub.bluefin.BuildConfig
 import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
-import android.os.SystemClock
 
 /**
  * Orchestrates check → download → verify → hand-off to the system installer.
@@ -31,8 +31,7 @@ internal class UpdateCoordinator(context: Context, private val listener: Listene
 
     private val appContext = context.applicationContext
     private val handler = Handler(Looper.getMainLooper())
-    @Volatile
-    private var downloader: UpdateDownloader? = null
+    private var activeDownload: DownloadAttempt? = null
     @Volatile
     private var cancelled = false
     @Volatile
@@ -47,7 +46,7 @@ internal class UpdateCoordinator(context: Context, private val listener: Listene
     ).filter { it.isNotBlank() }.map { UpdatePolicy.sourceLabel(it) to it }
 
     fun check(): Boolean {
-        if (busy) return false
+        if (busy || activeDownload != null) return false
         busy = true
         cancelled = false
         Thread {
@@ -93,101 +92,134 @@ internal class UpdateCoordinator(context: Context, private val listener: Listene
     }
 
     fun download(manifest: UpdateManifest): Boolean {
-        if (busy) return false
-        busy = true
-        cancelled = false
-        Thread {
+        if (busy || activeDownload != null) return false
+        val attempt = DownloadAttempt().also { activeDownload = it }
+        attempt.watch()
+        Thread({
             var temporary: File? = null
             try {
                 val valid = UpdateUrlPolicy.check(manifest.apkUrl, allowInsecureLan())
                 if (valid is UpdateUrlPolicy.Check.Invalid) {
-                    finish { listener.onFailure(valid.reason) }
+                    attempt.finish { listener.onFailure(valid.reason) }
                     return@Thread
                 }
                 val directory = File(appContext.cacheDir, "updates")
                 directory.mkdirs()
                 val target = File.createTempFile("bluefin-${manifest.versionCode}-", ".apk", directory)
                 temporary = target
-                val worker = UpdateDownloader(allowInsecureLan()).also { downloader = it }
-                if (cancelled) {
-                    finish {}
-                    return@Thread
-                }
-                post { listener.onProgress(0, manifest.sizeBytes) }
-                var lastProgress = SystemClock.elapsedRealtime()
-                val result = worker.download((valid as UpdateUrlPolicy.Check.Valid).url, target) { read, total ->
+                var lastReport = 0L
+                val result = attempt.transport.download((valid as UpdateUrlPolicy.Check.Valid).url, target) { read, total ->
                     val now = SystemClock.elapsedRealtime()
-                    if (now - lastProgress >= 100 || read == total) {
-                        lastProgress = now
-                        post { listener.onProgress(read, total ?: manifest.sizeBytes) }
+                    attempt.lastActivity = now
+                    if (lastReport == 0L || now - lastReport >= 100 || read == total) {
+                        lastReport = now
+                        attempt.post { listener.onProgress(read, manifest.sizeBytes ?: total) }
                     }
                 }
                 when (result) {
-                    is UpdateDownloader.Result.Cancelled -> {
-                        finish {}
-                        return@Thread
-                    }
+                    is UpdateDownloader.Result.Cancelled -> return@Thread
                     is UpdateDownloader.Result.Failed -> {
-                        finish { listener.onFailure("下载失败：${result.reason}。可重试。") }
+                        attempt.finish { listener.onFailure("下载失败：${result.reason}。可重试。") }
                         return@Thread
                     }
                     is UpdateDownloader.Result.Done -> Unit
                 }
-                if (cancelled) {
-                    target.delete()
-                    finish {}
-                    return@Thread
-                }
-                post { listener.onVerifying() }
+                if (attempt.transport.cancelled) return@Thread
+                attempt.lastActivity = SystemClock.elapsedRealtime()
+                attempt.verifying = true
+                attempt.post { listener.onVerifying() }
                 if (manifest.sizeBytes != null && manifest.sizeBytes != result.bytes) {
-                    finish { listener.onFailure("安装包大小与更新清单不一致，请重试。") }
+                    attempt.finish { listener.onFailure("安装包大小与更新清单不一致，请重试。") }
                     return@Thread
                 }
                 if (!UpdatePolicy.shaMatches(manifest.sha256, result.sha256)) {
-                    target.delete()
-                    finish { listener.onFailure("SHA-256 校验失败，安装包可能损坏或被替换。") }
+                    attempt.finish { listener.onFailure("SHA-256 校验失败，安装包可能损坏或被替换。") }
                     return@Thread
                 }
-                val identity = UpdateInstaller.archiveIdentity(appContext, target)
+                val archive = UpdateInstaller.readArchive(appContext, target)
                 val installed = UpdateInstaller.installedVersionCode(appContext)
                 when (val check = UpdatePolicy.checkArchive(
-                    appContext.packageName, manifest, identity?.first, identity?.second, installed,
+                    appContext.packageName, manifest, archive?.packageName, archive?.versionCode, installed,
                 )) {
                     is UpdatePolicy.ArchiveCheck.Rejected -> {
-                        target.delete()
                         val reason = when (check.reason) {
                             "PACKAGE" -> "安装包名与当前应用不一致。"
                             "VERSION" -> "安装包版本与更新清单不一致。"
                             "NOT_NEWER" -> "更新包版本不高于当前版本。"
                             else -> check.reason
                         }
-                        finish { listener.onFailure(reason) }
+                        attempt.finish { listener.onFailure(reason) }
                         return@Thread
                     }
                     UpdatePolicy.ArchiveCheck.Ok -> Unit
                 }
                 val installedSigners = UpdateInstaller.installedSigners(appContext)
-                val archiveSigners = UpdateInstaller.archiveSigners(appContext, target)
+                val archiveSigners = archive?.signers.orEmpty()
                 if (!UpdatePolicy.signaturesMatch(installedSigners, archiveSigners)) {
-                    target.delete()
-                    finish { listener.onFailure("更新包签名与已安装应用不一致，无法覆盖升级。请先确认签名迁移方案。") }
+                    attempt.finish { listener.onFailure("更新包签名与已安装应用不一致，无法覆盖升级。请先确认签名迁移方案。") }
                     return@Thread
                 }
                 temporary = null
-                finish(cancelledFile = target) { listener.onReadyToInstall(target, manifest) }
+                attempt.finish(target) { listener.onReadyToInstall(target, manifest) }
             } catch (error: Exception) {
                 Log.w(TAG, "update download or verification failed", error)
-                finish { listener.onFailure("无法保存或验证安装包，请重试。") }
+                attempt.finish { listener.onFailure("无法保存或验证安装包，请重试。") }
             } finally {
                 temporary?.delete()
             }
-        }.start()
+        }, "bluefin-update-download").apply { isDaemon = true; start() }
         return true
     }
 
     fun cancel() {
+        val attempt = activeDownload
+        if (attempt != null) {
+            attempt.stop { listener.onCancelled() }
+            return
+        }
         cancelled = true
-        downloader?.cancelled = true
+    }
+
+    private inner class DownloadAttempt {
+        val transport = UpdateDownloader(allowInsecureLan())
+        @Volatile var lastActivity = SystemClock.elapsedRealtime()
+        @Volatile var verifying = false
+        private val watchdog = Runnable { watch() }
+
+        fun watch() {
+            if (activeDownload !== this) return
+            val limit = if (verifying) VERIFY_TIMEOUT_MS else DOWNLOAD_IDLE_TIMEOUT_MS
+            val remaining = limit - (SystemClock.elapsedRealtime() - lastActivity)
+            if (remaining > 0) {
+                handler.postDelayed(watchdog, remaining)
+            } else {
+                val reason = if (verifying) "安装包校验超时，请重试。" else "下载失败：${UpdateDownloader.TIMEOUT_REASON}。"
+                stop { listener.onFailure(reason) }
+            }
+        }
+
+        fun post(block: () -> Unit) {
+            handler.post { if (activeDownload === this) block() }
+        }
+
+        fun finish(file: File? = null, block: () -> Unit) {
+            handler.post {
+                if (clear()) block() else file?.delete()
+            }
+        }
+
+        fun stop(block: () -> Unit) {
+            if (!clear()) return
+            transport.cancel()
+            block()
+        }
+
+        private fun clear(): Boolean {
+            if (activeDownload !== this) return false
+            activeDownload = null
+            handler.removeCallbacks(watchdog)
+            return true
+        }
     }
 
     private fun fetchText(url: String): String? {
@@ -223,14 +255,12 @@ internal class UpdateCoordinator(context: Context, private val listener: Listene
         handler.post { if (!cancelled) block() }
     }
 
-    private fun finish(cancelledFile: File? = null, block: () -> Unit) {
+    private fun finish(block: () -> Unit) {
         // Release the busy state before invoking UI callbacks, which may retry.
         handler.post {
             val wasCancelled = cancelled
-            downloader = null
             busy = false
             if (wasCancelled) {
-                cancelledFile?.delete()
                 listener.onCancelled()
             } else {
                 block()
@@ -240,5 +270,7 @@ internal class UpdateCoordinator(context: Context, private val listener: Listene
 
     companion object {
         private const val TAG = "BluefinUpdate"
+        private const val DOWNLOAD_IDLE_TIMEOUT_MS = 20_000L
+        private const val VERIFY_TIMEOUT_MS = 45_000L
     }
 }

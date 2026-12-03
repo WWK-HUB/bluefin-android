@@ -216,8 +216,10 @@
     <string name="update_available_message">%1$s\n\n安装包大小：%2$s\n更新来源：%3$s\n\n下载完成后由系统确认安装。</string>
     <string name="update_no_notes">本次更新包含问题修复与体验改进。</string>
     <string name="update_download_install">下载并安装</string>
-    <string name="update_downloading">正在下载更新包… %1$d%%</string>
-    <string name="update_downloading_unknown">正在下载更新包…</string>
+    <string name="update_later">稍后</string>
+    <string name="update_connecting_download">正在连接安装包下载服务器…</string>
+    <string name="update_downloading">正在下载更新包… %1$d%%\n已下载 %2$s / %3$s</string>
+    <string name="update_downloading_unknown">正在下载更新包…\n已下载 %1$s</string>
     <string name="update_verifying">正在校验更新包…</string>
     <string name="update_up_to_date">已是最新版本</string>
     <string name="update_failed_title">更新失败</string>

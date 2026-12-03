@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Cute eye-in-bubble for screen awareness -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M3.2,12 C5.2,7.8 8.3,5.8 12,5.8 C15.7,5.8 18.8,7.8 20.8,12 C18.8,16.2 15.7,18.2 12,18.2 C8.3,18.2 5.2,16.2 3.2,12 Z"
+        android:strokeWidth="2.0"
+        android:strokeColor="@color/accent"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="@color/accent"
+        android:pathData="M12,12m-3.2,0a3.2,3.2 0,1 1,6.4 0a3.2,3.2 0,1 1,-6.4 0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M10.9,10.8m-1.1,0a1.1,1.1 0,1 1,2.2 0a1.1,1.1 0,1 1,-2.2 0" />
+</vector>
