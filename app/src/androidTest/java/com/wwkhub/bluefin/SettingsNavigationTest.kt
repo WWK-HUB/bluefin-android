@@ -65,6 +65,23 @@ class SettingsNavigationTest {
         }
     }
 
+    @Test
+    fun deepSeekTutorialReturnsToTheExistingModelDraft() = withGuideState(completed = true) {
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            scenario.onActivity { activity ->
+                activity.openModelSettings()
+                val model = activity.findViewById<android.widget.EditText>(R.id.model_name)
+                model.setText("draft-model")
+                click(activity, R.id.model_deepseek_guide)
+                assertTitle(activity, R.string.deepseek_guide_title)
+                assertNull(activity.findViewById<View>(R.id.model_key))
+                click(activity, R.id.settings_back)
+                assertTitle(activity, R.string.settings_model)
+                assertEquals("draft-model", activity.findViewById<TextView>(R.id.model_name).text.toString())
+            }
+        }
+    }
+
     private fun openGuideFromSettings(activity: MainActivity) {
         val matches = arrayListOf<View>()
         activity.findViewById<View>(R.id.settings_scroll).findViewsWithText(

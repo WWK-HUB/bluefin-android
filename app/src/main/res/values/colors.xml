@@ -1,15 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ink">#142C50</color>
-    <color name="muted">#476383</color>
-    <color name="accent">#205DC5</color>
+    <!-- Core Bluefin cute sky-sapphire palette -->
+    <color name="ink">#16325C</color>
+    <color name="muted">#55749B</color>
+    <color name="accent">#3478F6</color>
+    <color name="sky_spark">#5FB9FF</color>
+    <color name="blue_deep">#1D56B8</color>
+
+    <!-- Airy cloud & seafoam surfaces -->
     <color name="paper">#FFFFFF</color>
-    <color name="stage">#EAF3FF</color>
+    <color name="stage">#EAF4FF</color>
+    <color name="ice">#F3F9FF</color>
+    <color name="blue_mist">#DFEEFF</color>
+    <color name="blue_mist_soft">#EDF6FF</color>
+    <color name="blue_line">#CBE2FC</color>
+    <color name="blue_outline">#7EA8DF</color>
+    <color name="overlay_paper">#FAFCFEFF</color>
+
+    <!-- Pill & badge semantic accents -->
+    <color name="badge_active_bg">#D7EEFF</color>
+    <color name="badge_active_text">#1560C4</color>
     <color name="ic_launcher_background">#102B9E</color>
-    <color name="ice">#F1F7FF</color>
-    <color name="blue_mist">#E0EEFF</color>
-    <color name="blue_line">#CADDF3</color>
-    <color name="blue_outline">#7193B9</color>
-    <color name="blue_deep">#16458F</color>
-    <color name="overlay_paper">#FCF8FBFF</color>
 </resources>

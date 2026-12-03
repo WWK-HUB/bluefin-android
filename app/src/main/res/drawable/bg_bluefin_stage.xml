@@ -1,5 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <gradient android:angle="270" android:startColor="#DCEBFF"
-        android:centerColor="#F8FCFF" android:endColor="#ECF5FF" />
-</shape>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Dreamy airy sky-cloud base gradient -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#D8ECFF"
+                android:centerColor="#F5FAFF"
+                android:endColor="#E7F3FF" />
+        </shape>
+    </item>
+    <!-- Soft sunlit pastel glow at top-left -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.16"
+                android:centerY="0.10"
+                android:gradientRadius="260dp"
+                android:startColor="#7AC5E7FF"
+                android:endColor="#00C5E7FF" />
+        </shape>
+    </item>
+    <!-- Soft seafoam aqua glow near bottom-right -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.88"
+                android:centerY="0.86"
+                android:gradientRadius="240dp"
+                android:startColor="#5CB8E4FF"
+                android:endColor="#00B8E4FF" />
+        </shape>
+    </item>
+</layer-list>

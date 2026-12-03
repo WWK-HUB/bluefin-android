@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="28"
+    android:viewportHeight="28">
+    <!-- Cute mini Bluefin brand fin-drop badge for toolbar & headers -->
+    <path android:pathData="M14,2 A12,12 0 1,1 14,26 A12,12 0 1,1 14,2 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="4"
+                android:startY="3"
+                android:endX="24"
+                android:endY="25"
+                android:type="linear">
+                <item android:color="#74CDFF" android:offset="0.0" />
+                <item android:color="#3478F6" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M6.4,11.5 C9.0,10.3 11.9,11.6 14.0,14.5 C16.1,11.6 19.0,10.3 21.6,11.5 C22.2,14.7 19.8,17.8 15.8,18.2 C15.5,20.2 14.9,21.8 14.0,22.6 C13.1,21.8 12.5,20.2 12.2,18.2 C8.2,17.8 5.8,14.7 6.4,11.5 Z" />
+    <path
+        android:fillColor="#E2F5FF"
+        android:pathData="M14.0,5.5 Q14.5,7.6 16.6,8.1 Q14.5,8.6 14.0,10.7 Q13.5,8.6 11.4,8.1 Q13.5,7.6 14.0,5.5 Z" />
+</vector>

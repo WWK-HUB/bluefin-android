@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Cute sparkling whale-fin about icon -->
+    <path
+        android:fillColor="@color/accent"
+        android:pathData="M4.2,9.8 C7.0,8.5 10.2,10.0 12.0,13.0 C13.8,10.0 17.0,8.5 19.8,9.8 C20.4,13.2 18.0,16.4 13.8,16.9 C13.5,18.8 12.9,20.2 12.0,21.0 C11.1,20.2 10.5,18.8 10.2,16.9 C6.0,16.4 3.6,13.2 4.2,9.8 Z" />
+    <path
+        android:fillColor="@color/sky_spark"
+        android:pathData="M12.0,3.2 Q12.5,5.4 14.7,5.9 Q12.5,6.4 12.0,8.6 Q11.5,6.4 9.3,5.9 Q11.5,5.4 12.0,3.2 Z" />
+</vector>

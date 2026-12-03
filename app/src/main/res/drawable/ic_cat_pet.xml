@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Pet behavior & sliders -->
+    <path
+        android:fillColor="@color/accent"
+        android:pathData="M12,13.5 C8.5,13.5 6.5,15.8 6.5,18 C6.5,19.8 8.2,20.8 12,20.8 C15.8,20.8 17.5,19.8 17.5,18 C17.5,15.8 15.5,13.5 12,13.5 Z" />
+    <path
+        android:fillColor="@color/sky_spark"
+        android:pathData="M7.2,9.8m-2.1,0a2.1,2.5 0,1 1,4.2 0a2.1,2.5 0,1 1,-4.2 0" />
+    <path
+        android:fillColor="@color/accent"
+        android:pathData="M12,7.2m-2.2,0a2.2,2.6 0,1 1,4.4 0a2.2,2.6 0,1 1,-4.4 0" />
+    <path
+        android:fillColor="@color/sky_spark"
+        android:pathData="M16.8,9.8m-2.1,0a2.1,2.5 0,1 1,4.2 0a2.1,2.5 0,1 1,-4.2 0" />
+</vector>

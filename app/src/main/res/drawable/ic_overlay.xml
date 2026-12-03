@@ -4,7 +4,18 @@
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
+    <!-- Cute rounded floating-window icon -->
     <path
-        android:fillColor="@color/blue_deep"
-        android:pathData="M19,11h-8v6h8v-6zM23,19V5c0,-1.1 -0.9,-2 -2,-2H3c-1.1,0 -2,0.9 -2,2v14c0,1.1 0.9,2 2,2h18c1.1,0 2,-0.9 2,-2zM21,19H3V5h18v14z" />
+        android:fillColor="#00000000"
+        android:pathData="M6,4.5 H18 C19.93,4.5 21.5,6.07 21.5,8 V16 C21.5,17.93 19.93,19.5 18,19.5 H6 C4.07,19.5 2.5,17.93 2.5,16 V8 C2.5,6.07 4.07,4.5 6,4.5 Z"
+        android:strokeWidth="1.9"
+        android:strokeColor="@color/blue_deep"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="@color/accent"
+        android:pathData="M12.5,10.5 H17.5 C18.33,10.5 19,11.17 19,12 V15.5 C19,16.33 18.33,17 17.5,17 H12.5 C11.67,17 11,16.33 11,15.5 V12 C11,11.17 11.67,10.5 12.5,10.5 Z" />
+    <path
+        android:fillColor="@color/sky_spark"
+        android:pathData="M7.2,7.5 Q7.6,9.1 9.2,9.5 Q7.6,9.9 7.2,11.5 Q6.8,9.9 5.2,9.5 Q6.8,9.1 7.2,7.5 Z" />
 </vector>

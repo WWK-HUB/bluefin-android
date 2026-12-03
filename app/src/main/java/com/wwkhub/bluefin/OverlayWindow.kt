@@ -1250,8 +1250,12 @@ internal class OverlayWindow(
             minWidth = 0
             minHeight = dp(48)
             maxLines = 2
-            setTextColor(themedContext.getColor(R.color.blue_deep))
-            setPadding(dp(2), 0, dp(2), 0)
+            cornerRadius = dp(16)
+            backgroundTintList = android.content.res.ColorStateList.valueOf(themedContext.getColor(R.color.ice))
+            strokeColor = android.content.res.ColorStateList.valueOf(themedContext.getColor(R.color.blue_line))
+            strokeWidth = dp(1)
+            setTextColor(themedContext.getColor(R.color.ink))
+            setPadding(dp(4), 0, dp(4), 0)
             setOnClickListener {
                 if (!pageReady || webDestroyed) {
                     Toast.makeText(appContext, R.string.loading, Toast.LENGTH_SHORT).show()

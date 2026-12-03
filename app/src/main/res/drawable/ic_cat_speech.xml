@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Cute speaker + musical waves for TTS speech -->
+    <path
+        android:fillColor="@color/accent"
+        android:pathData="M4.5,9.5 H7.8 L12.4,5.7 C13.1,5.1 14,5.6 14,6.5 V17.5 C14,18.4 13.1,18.9 12.4,18.3 L7.8,14.5 H4.5 C3.7,14.5 3,13.8 3,13 V11 C3,10.2 3.7,9.5 4.5,9.5 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M16.8,9.2 C18.1,10.6 18.1,13.4 16.8,14.8 M19.2,6.8 C21.6,9.5 21.6,14.5 19.2,17.2"
+        android:strokeWidth="2.1"
+        android:strokeColor="@color/sky_spark"
+        android:strokeLineCap="round" />
+</vector>

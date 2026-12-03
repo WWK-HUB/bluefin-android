@@ -1,9 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#54FFFFFF">
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#66FFFFFF">
     <item>
-        <shape android:shape="oval">
-            <gradient android:angle="315" android:startColor="#5A9AFF" android:endColor="#164BA6" />
-            <stroke android:width="2dp" android:color="#F8FFFFFF" />
-        </shape>
+        <layer-list>
+            <!-- Soft crystal sky-blue sphere -->
+            <item>
+                <shape android:shape="oval">
+                    <gradient
+                        android:angle="315"
+                        android:startColor="#78CEFF"
+                        android:centerColor="#3F88F8"
+                        android:endColor="#1F56D0" />
+                    <stroke
+                        android:width="2dp"
+                        android:color="#F8FFFFFF" />
+                </shape>
+            </item>
+            <!-- Subtle inner top glass highlight -->
+            <item
+                android:top="4dp"
+                android:left="6dp"
+                android:right="6dp"
+                android:bottom="20dp">
+                <shape android:shape="oval">
+                    <gradient
+                        android:angle="270"
+                        android:startColor="#55FFFFFF"
+                        android:endColor="#00FFFFFF" />
+                </shape>
+            </item>
+        </layer-list>
     </item>
 </ripple>

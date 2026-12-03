@@ -1,46 +1,81 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical">
-    <TextView
-        android:id="@+id/about_version"
+    android:orientation="vertical"
+    android:paddingTop="8dp"
+    android:paddingBottom="4dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingTop="8dp"
+        android:paddingBottom="16dp">
+
+        <ImageView
+            android:layout_width="68dp"
+            android:layout_height="68dp"
+            android:background="@drawable/bg_avatar_halo"
+            android:importantForAccessibility="no"
+            android:padding="11dp"
+            android:src="@drawable/ic_bluefin_badge" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="@string/app_name"
+            android:textColor="@color/ink"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/about_version"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_pill_badge"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="4dp"
+            android:textColor="@color/blue_deep"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/about_check_update"
+        style="@style/Widget.Bluefin.Button.Tonal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:text="@string/update_check_entry" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/about_licenses"
+        style="@style/Widget.Bluefin.Button.Outlined"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:minHeight="46dp"
+        android:text="@string/about_licenses_entry" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/about_source"
+        style="@style/Widget.Bluefin.Button.Outlined"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
-        android:textColor="@color/muted"
-        android:textSize="14sp" />
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/about_check_update"
-        style="@style/Widget.Material3.Button.TextButton"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:minHeight="44dp"
-        android:text="@string/update_check_entry"
-        android:textColor="@color/muted" />
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/about_licenses"
-        style="@style/Widget.Material3.Button.TextButton"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:minHeight="44dp"
-        android:text="@string/about_licenses_entry"
-        android:textColor="@color/muted" />
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/about_source"
-        style="@style/Widget.Material3.Button.TextButton"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:minHeight="44dp"
-        android:text="@string/about_source_entry"
-        android:textColor="@color/muted" />
+        android:minHeight="46dp"
+        android:text="@string/about_source_entry" />
+
     <com.google.android.material.button.MaterialButton
         android:id="@+id/about_privacy"
-        style="@style/Widget.Material3.Button.TextButton"
+        style="@style/Widget.Bluefin.Button.Outlined"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="44dp"
-        android:text="@string/about_privacy_entry"
-        android:textColor="@color/muted" />
+        android:layout_marginTop="6dp"
+        android:minHeight="46dp"
+        android:text="@string/about_privacy_entry" />
 </LinearLayout>
